@@ -48,7 +48,8 @@ const WA_GENERAL = whatsappLink(generalMessage);
 const IG_LABEL = "Instagram de Rocío García, @psicopedagoga.ro, se abre en una pestaña nueva";
 
 type IconProps = { className?: string };
-type SpecimenStyle = CSSProperties & { "--tone": string; "--tone-ink": string };
+type SpecimenStyle = CSSProperties & { "--tone": string; "--tone-ink": string; "--reveal-delay": string };
+type RevealStyle = CSSProperties & { "--reveal-delay": string };
 
 const ArrowIcon = ({ className }: IconProps) => (
   <svg className={className} viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -367,7 +368,14 @@ const SpecimenCard = ({ product, index }: { product: Product; index: number }) =
   return (
     <article
       className="specimen"
-      style={{ "--tone": product.accent, "--tone-ink": product.cardInk } as SpecimenStyle}
+      data-reveal
+      style={
+        {
+          "--tone": product.accent,
+          "--tone-ink": product.cardInk,
+          "--reveal-delay": `${index * 80}ms`,
+        } as SpecimenStyle
+      }
     >
       <div className="specimen-head">
         <span className="specimen-number">N.º {product.number}</span>
@@ -408,7 +416,7 @@ const SpecimenCard = ({ product, index }: { product: Product; index: number }) =
 const Catalog = () => (
   <section className="section section--muted catalog" id="cuadernillos" aria-labelledby="catalog-title">
     <div className="container">
-      <header className="section-head">
+      <header className="section-head" data-reveal>
         <p className="label">Los cuadernillos</p>
         <h2 id="catalog-title">Cuatro materiales para empezar.</h2>
         <p className="section-sub">
@@ -428,7 +436,7 @@ const Catalog = () => (
 const HowItWorks = () => (
   <section className="section section--surface how" id="como-funciona" aria-labelledby="how-title">
     <div className="container">
-      <header className="section-head">
+      <header className="section-head" data-reveal>
         <p className="label">Cómo funciona</p>
         <h2 id="how-title">De la duda al PDF, sin vueltas.</h2>
         <p className="section-sub">
@@ -437,8 +445,8 @@ const HowItWorks = () => (
         </p>
       </header>
       <ol className="steps">
-        {STEPS.map((step) => (
-          <li className="step" key={step.n}>
+        {STEPS.map((step, index) => (
+          <li className="step" key={step.n} data-reveal style={{ "--reveal-delay": `${index * 90}ms` } as RevealStyle}>
             <span className="step-num" aria-hidden="true">
               {step.n}
             </span>
@@ -465,7 +473,7 @@ const HowItWorks = () => (
 const About = () => (
   <section className="section section--muted about" id="sobre-mi" aria-labelledby="about-title">
     <div className="container">
-      <div className="about-card">
+      <div className="about-card" data-reveal>
         <div className="monogram" aria-hidden="true">
           <span className="monogram-letter">R</span>
           <span className="monogram-tag">RG</span>
@@ -507,12 +515,12 @@ const About = () => (
 const Faq = () => (
   <section className="section section--surface faq" id="preguntas" aria-labelledby="faq-title">
     <div className="container">
-      <header className="section-head">
+      <header className="section-head" data-reveal>
         <p className="label">Preguntas</p>
         <h2 id="faq-title">Antes de escribir.</h2>
         <p className="section-sub">Si tu duda no está acá, mandame un mensaje.</p>
       </header>
-      <div className="faq-list">
+      <div className="faq-list" data-reveal>
         {faqs.map((item) => (
           <details className="faq-item" key={item.q}>
             <summary>
@@ -530,7 +538,7 @@ const Faq = () => (
 const Contact = () => (
   <section className="section section--muted contact" id="contacto" aria-labelledby="contact-title">
     <div className="container">
-      <div className="contact-card">
+      <div className="contact-card" data-reveal>
         <span className="seal" aria-hidden="true">R</span>
         <h2 id="contact-title">Empecemos por una conversación.</h2>
         <p>
@@ -602,6 +610,27 @@ const Footer = () => (
 );
 
 export default function App() {
+  useEffect(() => {
+    if (!("IntersectionObserver" in window)) {
+      document.querySelectorAll("[data-reveal]").forEach((el) => el.classList.add("is-revealed"));
+      return;
+    }
+    const targets = document.querySelectorAll("[data-reveal]");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-revealed");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15, rootMargin: "0px 0px -6% 0px" },
+    );
+    targets.forEach((target) => observer.observe(target));
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <>
       <a className="skip-link" href="#contenido">

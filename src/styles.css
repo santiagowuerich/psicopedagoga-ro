@@ -243,7 +243,8 @@ h3 {
   line-height: 1;
   text-decoration: none;
   cursor: pointer;
-  transition: background 160ms var(--ease), color 160ms var(--ease), border-color 160ms var(--ease);
+  transition: background 160ms var(--ease), color 160ms var(--ease), border-color 160ms var(--ease),
+    transform 160ms var(--ease);
 }
 
 .btn svg {
@@ -264,6 +265,7 @@ h3 {
   background: var(--gold);
   border-color: var(--gold);
   color: var(--ink);
+  transform: translateY(-1px);
 }
 
 .text-link {
@@ -593,18 +595,12 @@ h3 {
   border-radius: 4px;
   background: var(--white);
   box-shadow: var(--shadow-sm);
+  transition: translate 200ms var(--ease), box-shadow 200ms var(--ease);
 }
 
-.specimen:nth-child(2) {
-  transform: rotate(0.35deg);
-}
-
-.specimen:nth-child(3) {
-  transform: rotate(-0.3deg);
-}
-
-.specimen:nth-child(4) {
-  transform: rotate(0.2deg);
+.specimen:hover {
+  translate: 0 -4px;
+  box-shadow: var(--shadow);
 }
 
 .specimen-head {
@@ -1195,6 +1191,138 @@ h3 {
 
 /* Motion */
 
+@keyframes herb-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes herb-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes herb-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.85;
+  }
+}
+
+@keyframes herb-sticker {
+  from {
+    opacity: 0;
+    transform: rotate(-4deg) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-2deg) scale(1);
+  }
+}
+
+.hero-copy > * {
+  animation: herb-rise 650ms var(--ease) both;
+}
+
+.hero-copy > :nth-child(1) {
+  animation-delay: 40ms;
+}
+
+.hero-copy > :nth-child(2) {
+  animation-delay: 100ms;
+}
+
+.hero-copy > :nth-child(3) {
+  animation-delay: 180ms;
+}
+
+.hero-copy > :nth-child(4) {
+  animation-delay: 240ms;
+}
+
+.hero-copy > :nth-child(5) {
+  animation-delay: 300ms;
+}
+
+.spread-figure {
+  animation: herb-in 760ms var(--ease) 160ms both;
+}
+
+.hero-botanical {
+  animation: herb-fade 900ms ease 480ms both;
+}
+
+.hero-sticker {
+  animation: herb-sticker 480ms var(--ease) 520ms both;
+}
+
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.js [data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+  transition: opacity 650ms var(--ease), transform 650ms var(--ease);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.js [data-reveal] .label::before {
+  width: 0;
+}
+
+.js [data-reveal].is-revealed .label::before {
+  width: 24px;
+  transition: width 600ms var(--ease) 120ms;
+}
+
+.js [data-reveal] .specimen-botanical {
+  opacity: 0;
+  transform: scale(0.92);
+  transition: opacity 500ms var(--ease) 180ms, transform 500ms var(--ease) 180ms;
+}
+
+.js [data-reveal].is-revealed .specimen-botanical {
+  opacity: 0.85;
+  transform: scale(1);
+}
+
+.js [data-reveal] .about-botanical {
+  opacity: 0;
+  transform: scale(0.94);
+  transition: opacity 600ms var(--ease) 160ms, transform 600ms var(--ease) 160ms;
+}
+
+.js [data-reveal].is-revealed .about-botanical {
+  opacity: 0.7;
+  transform: scale(1);
+}
+
+.js [data-reveal] .seal {
+  opacity: 0;
+  transform: translateX(-50%) rotate(-8deg) scale(0.72);
+  transition: opacity 400ms var(--ease) 200ms, transform 400ms var(--ease) 200ms;
+}
+
+.js [data-reveal].is-revealed .seal {
+  opacity: 1;
+  transform: translateX(-50%) rotate(-8deg) scale(1);
+}
+
 @media (hover: hover) {
   .spread-page,
   .specimen {
@@ -1222,6 +1350,34 @@ h3 {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     transition-delay: 0s !important;
+  }
+
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .js [data-reveal] .label::before {
+    width: 24px;
+  }
+
+  .js [data-reveal] .specimen-botanical,
+  .js [data-reveal] .about-botanical,
+  .js [data-reveal] .seal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .js [data-reveal] .seal {
+    transform: translateX(-50%) rotate(-8deg);
+  }
+
+  .hero-copy > *,
+  .spread-figure,
+  .hero-botanical,
+  .hero-sticker {
+    opacity: 1;
+    animation: none !important;
   }
 }
 
