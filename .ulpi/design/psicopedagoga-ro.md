@@ -1,6 +1,6 @@
 # Feature: psicopedagoga-ro landing (Apple HIG, warm revision)
 
-> Revision 2026-12-07: third direction is a worktable/poster design with Bricolage Grotesque + DM Sans + Space Mono, cobalt/coral/butter/mint blocks, poster cards, stickers and hard shadows. The current CSS is authoritative.
+> Revision 2026-12-07: fourth direction is a herbarium/botanical design with Prata + Source Sans 3 + Caveat, cream/deep green/sage/blush/gold, specimen cards, arches and botanical line art. The current CSS is authoritative.
 
 Bind: `.ulpi/design/DESIGN.md`. The design is a **web adaptation of Apple's principles and foundations**, not a copy of iOS/macOS controls. Replace the incumbent cream/serif/terracotta world completely.
 

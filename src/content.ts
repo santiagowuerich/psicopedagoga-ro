@@ -43,8 +43,8 @@ export const products: Product[] = [
       "Sistema de fichas listo para imprimir",
     ],
     tint: "#e2f2ee",
-    accent: "#1f35e0",
-    cardInk: "#ffffff",
+    accent: "#1e3a2e",
+    cardInk: "#fbf6ec",
   },
   {
     id: "memoria",
@@ -60,8 +60,8 @@ export const products: Product[] = [
       "Registro simple de avances",
     ],
     tint: "#ece7ff",
-    accent: "#ff5a3c",
-    cardInk: "#0b123d",
+    accent: "#a8bfa5",
+    cardInk: "#1e3a2e",
   },
   {
     id: "limites",
@@ -77,8 +77,8 @@ export const products: Product[] = [
       "Acuerdos familiares para sostener",
     ],
     tint: "#ffe7da",
-    accent: "#ffd84d",
-    cardInk: "#0b123d",
+    accent: "#e8b9a9",
+    cardInk: "#1e3a2e",
   },
   {
     id: "aula",
@@ -94,8 +94,8 @@ export const products: Product[] = [
       "Plan de apoyo en una página",
     ],
     tint: "#e3f0df",
-    accent: "#9fe8c4",
-    cardInk: "#0b123d",
+    accent: "#c9a24a",
+    cardInk: "#1e3a2e",
   },
 ];
 

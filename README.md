@@ -2,7 +2,7 @@
 
 Landing de una sola página para vender cuadernillos PDF de psicopedagogía y estimulación cognitiva. React + Vite, sin backend: la compra se coordina por WhatsApp.
 
-Diseño de **taller de materiales**: bloques de color saturados (cobalto, coral, manteca, menta), tipografía Bricolage Grotesque + DM Sans + Space Mono, stickers, cintas, sombras duras y páginas reales de los cuadernillos como imagen principal. Solo modo claro. La especificación completa está en `.ulpi/design/DESIGN.md` y `.ulpi/design/psicopedagoga-ro.md`.
+Diseño de **herbario**: papel crema, verde profundo, salvia, rosa palo y oro; tipografía Prata + Source Sans 3 + Caveat; fichas de espécimen, arcos, sellos y líneas botánicas, con páginas reales de los cuadernillos como imagen principal. Solo modo claro. La especificación completa está en `.ulpi/design/DESIGN.md` y `.ulpi/design/psicopedagoga-ro.md`.
 
 ## Desarrollo
 

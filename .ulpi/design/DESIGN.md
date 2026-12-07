@@ -13,7 +13,9 @@ visual_density: 3
 
 ## Revision 2026-12-07
 
-**Third direction (current): worktable poster.** The editorial serif pass was rejected. The current site uses Bricolage Grotesque + DM Sans + Space Mono, a cobalt/coral/butter/mint palette, poster cards with tape and hard shadows, a full-bleed cobalt hero and a coral contact band. The CSS is authoritative; the detailed layout below describes the earlier HIG pass.
+**Fourth direction (current): herbarium / botanical.** The poster pass was rejected. The current site uses Prata + Source Sans 3 + Caveat, cream/deep green/sage/blush/gold, arches, specimen cards and botanical line art. The CSS is authoritative.
+
+**Third direction (rejected): worktable poster.** The editorial serif pass was rejected. The current site uses Bricolage Grotesque + DM Sans + Space Mono, a cobalt/coral/butter/mint palette, poster cards with tape and hard shadows, a full-bleed cobalt hero and a coral contact band. The CSS is authoritative; the detailed layout below describes the earlier HIG pass.
 
 The first HIG pass read as too sober and too black. This revision keeps the HIG clarity but moves to a warm, light-only palette: ivory base, pastel section tints, product-colored cards and a deep teal footer. Dark mode is deferred. All layout and type rules below still apply.
 

@@ -1,15 +1,16 @@
 from PIL import Image, ImageDraw, ImageFont
 
 W, H = 1200, 630
-COBALT = (31, 53, 224)
-CORAL = (255, 90, 60)
-BUTTER = (255, 216, 77)
-INK = (11, 18, 61)
-WHITE = (255, 255, 255)
+CREAM = (250, 244, 232)
+WHITE = (255, 253, 248)
+INK = (30, 58, 46)
+MUTED = (95, 107, 94)
+SAGE = (229, 236, 223)
+GOLD = (201, 162, 74)
 OUT = "/Users/santi/Desktop/psicopedagoga-ro/public/og.jpg"
 PREV = "/Users/santi/Desktop/psicopedagoga-ro/public/previews"
 
-img = Image.new("RGB", (W, H), COBALT)
+img = Image.new("RGB", (W, H), CREAM)
 d = ImageDraw.Draw(img)
 
 
@@ -29,14 +30,13 @@ def font(path, size, weight=None):
     return f
 
 
-display = "/tmp/bricolage.ttf"
-body = "/tmp/dmsans.ttf"
-mono = "/tmp/spacemono.ttf"
-mono_bold = "/tmp/spacemono-bold.ttf"
+display = "/tmp/prata.ttf"
+body = "/tmp/sourcesans3.ttf"
+hand = "/tmp/caveat.ttf"
 
-d.text((72, 74), "PSICOPEDAGOGÍA · GERONTOLOGÍA", font=font(mono_bold, 15), fill=BUTTER)
-d.text((64, 108), "Rocío García", font=font(display, 82, 800), fill=WHITE)
-d.rounded_rectangle([72, 214, 160, 222], radius=3, fill=BUTTER)
+d.text((72, 76), "PSICOPEDAGOGÍA · GERONTOLOGÍA", font=font(body, 13, 600), fill=MUTED)
+d.text((64, 108), "Rocío García", font=font(display, 78), fill=INK)
+d.rounded_rectangle([72, 216, 160, 219], radius=2, fill=GOLD)
 
 sub = "Cuadernillos PDF para acompañar el aprendizaje, la crianza y la memoria."
 lines, current = [], ""
@@ -50,34 +50,42 @@ for word in sub.split():
 lines.append(current)
 y = 250
 for line in lines:
-    d.text((72, y), line, font=font(body, 27), fill=(235, 238, 255))
+    d.text((72, y), line, font=font(body, 27), fill=MUTED)
     y += 38
 
-d.text((72, 486), "Familias · Docentes · Adultos mayores · Profesionales", font=font(body, 16), fill=(215, 220, 250))
-d.text((72, 532), "psicopedagoga.ro", font=font(mono_bold, 15), fill=BUTTER)
+d.text((72, 486), "Familias · Docentes · Adultos mayores · Profesionales", font=font(body, 15), fill=MUTED)
+d.text((72, 524), "psicopedagoga.ro", font=font(body, 15, 600), fill=INK)
+d.text((72, 566), "Cuadernillos PDF", font=font(hand, 30), fill=GOLD)
 
-# pages on the right with a hard shadow
+# sage arch
+arch = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+ad = ImageDraw.Draw(arch)
+ax, ay, aw, ah = 676, 38, 470, 520
+ad.ellipse([ax, ay, ax + aw, ay + aw], fill=SAGE + (255,))
+ad.rectangle([ax, ay + aw // 2, ax + aw, ay + ah], fill=SAGE + (255,))
+img = Image.alpha_composite(img.convert("RGBA"), arch)
+
+# pages
 page1 = Image.open(f"{PREV}/rutinas.png").convert("RGBA")
-page2 = Image.open(f"{PREV}/aula.png").convert("RGBA")
-scale = 0.37
-page1 = page1.resize((int(800 * scale), int(1035 * scale)), Image.LANCZOS).rotate(-5, expand=True, resample=Image.BICUBIC)
-page2 = page2.resize((int(800 * scale), int(1035 * scale)), Image.LANCZOS).rotate(4, expand=True, resample=Image.BICUBIC)
+page2 = Image.open(f"{PREV}/memoria.png").convert("RGBA")
+scale = 0.33
+page1 = page1.resize((int(800 * scale), int(1035 * scale)), Image.LANCZOS).rotate(-3, expand=True, resample=Image.BICUBIC)
+page2 = page2.resize((int(800 * scale), int(1035 * scale)), Image.LANCZOS).rotate(3, expand=True, resample=Image.BICUBIC)
 
-# hard offset blocks behind the pages
-d.rounded_rectangle([716, 108, 716 + page1.width + 10, 108 + page1.height + 10], radius=10, fill=INK)
-d.rounded_rectangle([882, 154, 882 + page2.width + 10, 154 + page2.height + 10], radius=10, fill=INK)
-img.paste(page1, (708, 100), page1)
-img.paste(page2, (874, 146), page2)
+# soft shadow blocks
+shadow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+sd = ImageDraw.Draw(shadow)
+sd.rounded_rectangle([730, 130, 730 + page1.width + 10, 130 + page1.height + 10], radius=6, fill=(30, 58, 46, 40))
+sd.rounded_rectangle([850, 170, 850 + page2.width + 10, 170 + page2.height + 10], radius=6, fill=(30, 58, 46, 40))
+img = Image.alpha_composite(img, shadow)
+img.paste(page1, (724, 122), page1)
+img.paste(page2, (844, 162), page2)
 
-# border around pages (draw after paste is hard with rotation; skip, white edge is enough)
+# gold pin and seal
+d = ImageDraw.Draw(img)
+d.ellipse([902, 54, 918, 70], fill=GOLD, outline=INK, width=1)
+d.ellipse([1014, 486, 1082, 554], fill=GOLD, outline=INK, width=2)
+d.text((1044, 512), "R", font=font(display, 26), fill=INK)
 
-# sticker
-sticker = Image.new("RGBA", (190, 64), (0, 0, 0, 0))
-sd = ImageDraw.Draw(sticker)
-sd.rounded_rectangle([0, 0, 189, 63], radius=12, fill=CORAL, outline=INK, width=3)
-sd.text((16, 18), "4 PDF", font=font(mono_bold, 19), fill=INK)
-sticker = sticker.rotate(-4, expand=True, resample=Image.BICUBIC)
-img.paste(sticker, (1000, 500), sticker)
-
-img.save(OUT, quality=92, optimize=True)
+img.convert("RGB").save(OUT, quality=92, optimize=True)
 print("saved", img.size)

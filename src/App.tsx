@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import {
   faqs,
   generalMessage,
@@ -48,7 +48,7 @@ const WA_GENERAL = whatsappLink(generalMessage);
 const IG_LABEL = "Instagram de Rocío García, @psicopedagoga.ro, se abre en una pestaña nueva";
 
 type IconProps = { className?: string };
-type PosterStyle = CSSProperties & { "--poster": string; "--poster-ink": string };
+type SpecimenStyle = CSSProperties & { "--tone": string; "--tone-ink": string };
 
 const ArrowIcon = ({ className }: IconProps) => (
   <svg className={className} viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -73,6 +73,73 @@ const ChevronIcon = ({ className }: IconProps) => (
     <path d="m4.5 6.5 3.5 3.5 3.5-3.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
+
+type BotanicalVariant = "sprig" | "fern" | "pod" | "flower";
+
+const Botanical = ({ variant, className = "" }: { variant: BotanicalVariant; className?: string }) => {
+  const drawings: Record<BotanicalVariant, ReactNode> = {
+    sprig: (
+      <>
+        <path d="M60 152C58 122 62 94 60 46" />
+        <path d="M60 126c-18-5-28-18-26-31 17 0 26 14 26 31Z" />
+        <path d="M60 112c17-6 25-20 22-33-16 1-24 16-22 33Z" />
+        <path d="M60 92c-15-4-23-16-21-27 14 1 21 13 21 27Z" />
+        <path d="M60 74c13-5 20-16 18-26-13 1-19 12-18 26Z" />
+        <circle cx="60" cy="38" r="3" />
+        <circle cx="52" cy="50" r="1.5" />
+      </>
+    ),
+    fern: (
+      <>
+        <path d="M60 152C58 118 60 74 60 22" />
+        {[34, 50, 66, 82, 98, 114, 128].map((y) => (
+          <g key={y}>
+            <path d={`M60 ${y}c-9-1-17-5-21-12 9-1 17 3 21 12Z`} />
+            <path d={`M60 ${y + 7}c9-1 17-5 21-12-9-1-17 3-21 12Z`} />
+          </g>
+        ))}
+      </>
+    ),
+    pod: (
+      <>
+        <path d="M60 152C58 122 62 92 60 46" />
+        <path d="M60 118c-16 0-28-10-30-24 15-2 28 8 30 24Z" />
+        <path d="M60 94c14-2 24-12 25-25-14 0-24 11-25 25Z" />
+        <path d="M60 70c-11-1-19-8-20-18 11 0 19 8 20 18Z" />
+        <circle cx="46" cy="56" r="1.8" />
+        <circle cx="76" cy="44" r="1.8" />
+        <circle cx="56" cy="34" r="1.8" />
+      </>
+    ),
+    flower: (
+      <>
+        <path d="M60 152C58 124 61 100 60 72" />
+        <path d="M60 118c-16-3-25-15-24-27 15 0 24 13 24 27Z" />
+        <path d="M60 100c14-4 22-17 20-29-14 1-21 15-20 29Z" />
+        <circle cx="60" cy="50" r="10" />
+        <ellipse cx="60" cy="31" rx="7" ry="12" />
+        <ellipse cx="60" cy="69" rx="7" ry="12" />
+        <ellipse cx="39" cy="50" rx="12" ry="7" />
+        <ellipse cx="81" cy="50" rx="12" ry="7" />
+        <circle cx="60" cy="50" r="3" />
+      </>
+    ),
+  };
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 120 160"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.3"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      {drawings[variant]}
+    </svg>
+  );
+};
 
 const Brand = ({ onClick }: { onClick?: () => void }) => (
   <a className="brand" href="#inicio" onClick={onClick}>
@@ -280,37 +347,33 @@ const Hero = () => (
               alt="Vista previa del cuadernillo Memoria viva"
             />
           </div>
-          <span className="hero-sticker">4 cuadernillos PDF</span>
+          <Botanical variant="sprig" className="hero-botanical" />
+          <span className="hero-sticker">Cuadernillos PDF</span>
           <figcaption className="spread-caption">
             Vista previa de dos cuadernillos. PDF para imprimir.
           </figcaption>
         </figure>
       </div>
     </div>
-    <div className="ticker" aria-hidden="true">
-      <div className="ticker-track">
-        <span>CRIANZA</span><i>✳</i><span>APRENDIZAJE</span><i>✳</i><span>MEMORIA</span><i>✳</i><span>NEURODIVERSIDAD</span><i>✳</i><span>AULAS</span><i>✳</i><span>FAMILIAS</span><i>✳</i><span>ADULTOS MAYORES</span><i>✳</i></div>
-    </div>
   </section>
 );
 
 const lowerFirst = (value: string) => value.charAt(0).toLowerCase() + value.slice(1);
 
-const PosterCard = ({ product }: { product: Product }) => {
+const SPECIMEN_VARIANTS: BotanicalVariant[] = ["sprig", "fern", "pod", "flower"];
+
+const SpecimenCard = ({ product, index }: { product: Product; index: number }) => {
   const message = `Hola Rocío, me interesa el cuadernillo «${product.title}». ¿Me pasás el valor y cómo lo compro?`;
   return (
     <article
-      className="poster"
-      style={{ "--poster": product.accent, "--poster-ink": product.cardInk } as PosterStyle}
+      className="specimen"
+      style={{ "--tone": product.accent, "--tone-ink": product.cardInk } as SpecimenStyle}
     >
-      <span className="poster-tape" aria-hidden="true" />
-      <div className="poster-head">
-        <span className="poster-number" aria-hidden="true">
-          {product.number}
-        </span>
-        <span className="poster-chip">PDF</span>
+      <div className="specimen-head">
+        <span className="specimen-number">N.º {product.number}</span>
+        <Botanical variant={SPECIMEN_VARIANTS[index % SPECIMEN_VARIANTS.length]} className="specimen-botanical" />
       </div>
-      <div className="poster-preview">
+      <div className="specimen-preview">
         <img
           src={`/previews/${product.id}.png`}
           width={800}
@@ -320,15 +383,15 @@ const PosterCard = ({ product }: { product: Product }) => {
           alt={`Vista previa del cuadernillo ${product.title}`}
         />
       </div>
-      <div className="poster-body">
-        <p className="poster-audience">Para {lowerFirst(product.audience)}</p>
-        <h3 className="poster-title">{product.title}</h3>
-        <p className="poster-subtitle">{product.subtitle}</p>
-        <p className="poster-description">{product.description}</p>
-        <div className="poster-footer">
+      <div className="specimen-body">
+        <p className="specimen-label">Para {lowerFirst(product.audience)}</p>
+        <h3 className="specimen-title">{product.title}</h3>
+        <p className="specimen-subtitle">{product.subtitle}</p>
+        <p className="specimen-description">{product.description}</p>
+        <div className="specimen-footer">
           <span className="price">Valor a consultar</span>
           <a
-            className="poster-link"
+            className="specimen-link"
             href={whatsappLink(message)}
             {...EXTERNAL}
             aria-label={`Pedir «${product.title}» por WhatsApp a Rocío García, se abre en una pestaña nueva`}
@@ -353,9 +416,9 @@ const Catalog = () => (
           concreta y para volver a ellos cuando haga falta.
         </p>
       </header>
-      <div className="poster-grid">
-        {products.map((product) => (
-          <PosterCard key={product.id} product={product} />
+      <div className="specimen-grid">
+        {products.map((product, index) => (
+          <SpecimenCard key={product.id} product={product} index={index} />
         ))}
       </div>
     </div>
@@ -407,6 +470,7 @@ const About = () => (
           <span className="monogram-letter">R</span>
           <span className="monogram-tag">RG</span>
         </div>
+        <Botanical variant="flower" className="about-botanical" />
         <div className="about-content">
           <p className="label">Sobre mí</p>
           <h2 id="about-title">Acompañar es mirar a cada persona, no a la etiqueta.</h2>
@@ -433,6 +497,7 @@ const About = () => (
             Ver mi trabajo en Instagram
             <ArrowIcon />
           </a>
+          <p className="signature" aria-hidden="true">Rocío</p>
         </div>
       </div>
     </div>
@@ -466,6 +531,7 @@ const Contact = () => (
   <section className="section section--muted contact" id="contacto" aria-labelledby="contact-title">
     <div className="container">
       <div className="contact-card">
+        <span className="seal" aria-hidden="true">R</span>
         <h2 id="contact-title">Empecemos por una conversación.</h2>
         <p>
           Contame qué necesitás y te oriento con el material que mejor se adapte a tu familia, tu

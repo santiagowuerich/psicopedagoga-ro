@@ -20,7 +20,7 @@ No prices are confirmed yet. Each card says “Valor a consultar” and the CTA 
 - Do not claim clinical outcomes.
 - The facts come from the public Instagram profile: psicopedagoga, gerontóloga, Resistencia-Chaco, phone 3624124022, work in learning, parenting, neurodiversity, cognitive stimulation, family/school workshops.
 - The portrait is a monogram until Rocío provides a photo.
-- The visual world is a materials worktable: cobalt, coral, butter and mint color blocks; Bricolage Grotesque display, DM Sans body and Space Mono labels; stickers, tape and hard offset shadows; real workbook page previews at the center. Light appearance only. The Apple skill governs the design review; the site is a web adaptation, not a native app.
+- The visual world is a herbarium of resources: cream paper, deep green, sage, blush and gold; Prata display, Source Sans 3 body and Caveat specimen labels; arches, specimen cards, botanical line art and real workbook page previews. Light appearance only. The Apple skill governs the design review; the site is a web adaptation, not a native app.
 
 ## Success
 A visitor understands the offer in one screen, browses the four workbooks, and starts a WhatsApp conversation with Rocío.
