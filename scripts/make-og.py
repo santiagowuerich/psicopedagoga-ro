@@ -38,7 +38,7 @@ d.text((72, 76), "PSICOPEDAGOGÍA · GERONTOLOGÍA", font=font(body, 13, 600), f
 d.text((64, 108), "Rocío García", font=font(display, 78), fill=INK)
 d.rounded_rectangle([72, 216, 160, 219], radius=2, fill=GOLD)
 
-sub = "Cuadernillos PDF para acompañar el aprendizaje, la crianza y la memoria."
+sub = "Cuadernillos para acompañar el aprendizaje, la crianza y la memoria."
 lines, current = [], ""
 for word in sub.split():
     test = f"{current} {word}".strip()
@@ -55,7 +55,7 @@ for line in lines:
 
 d.text((72, 486), "Familias · Docentes · Adultos mayores · Profesionales", font=font(body, 15), fill=MUTED)
 d.text((72, 524), "psicopedagoga.ro", font=font(body, 15, 600), fill=INK)
-d.text((72, 566), "Cuadernillos PDF", font=font(hand, 30), fill=GOLD)
+d.text((72, 566), "Para imprimir y usar", font=font(hand, 30), fill=GOLD)
 
 # sage arch
 arch = Image.new("RGBA", (W, H), (0, 0, 0, 0))

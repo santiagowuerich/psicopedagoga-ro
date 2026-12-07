@@ -102,7 +102,7 @@ export const products: Product[] = [
 export const faqs = [
   {
     q: "¿Qué recibo cuando compro?",
-    a: "Un archivo PDF para descargar y usar en tu casa, consultorio o aula. No es un curso ni una suscripción: es un material para tener y volver a usar.",
+    a: "Un cuadernillo en PDF para descargar y usar en tu casa, consultorio o aula. No es un curso ni una suscripción: es un material para tener y volver a usar.",
   },
   {
     q: "¿Cómo pago?",

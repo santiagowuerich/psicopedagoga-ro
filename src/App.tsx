@@ -30,8 +30,8 @@ const STEPS = [
   },
   {
     n: "03",
-    title: "Recibí tu PDF",
-    text: "Una vez coordinado el pago, te envío el archivo para descargar, imprimir y usar.",
+    title: "Empezá a usarlo",
+    text: "Te envío el cuadernillo listo para descargar e imprimir, y lo usás a tu ritmo, en casa, en el aula o en el consultorio.",
   },
 ];
 
@@ -301,8 +301,8 @@ const Hero = () => (
           Herramientas para <mark>acompañar</mark> el aprendizaje, la crianza y la memoria.
         </h1>
         <p className="hero-lede">
-          Cuadernillos PDF para familias, docentes y profesionales. Materiales de psicopedagogía y
-          estimulación cognitiva.
+          Cuadernillos para familias, docentes y profesionales. Materiales de psicopedagogía y
+          estimulación cognitiva para usar en casa, en el aula o en el consultorio.
         </p>
         <div className="hero-actions">
           <a className="btn btn-primary" href="#cuadernillos">
@@ -349,9 +349,9 @@ const Hero = () => (
             />
           </div>
           <Botanical variant="sprig" className="hero-botanical" />
-          <span className="hero-sticker">Cuadernillos PDF</span>
+          <span className="hero-sticker">Para imprimir y usar</span>
           <figcaption className="spread-caption">
-            Vista previa de dos cuadernillos. PDF para imprimir.
+            Vista previa de dos cuadernillos. Se descargan y se imprimen.
           </figcaption>
         </figure>
       </div>
@@ -438,10 +438,10 @@ const HowItWorks = () => (
     <div className="container">
       <header className="section-head" data-reveal>
         <p className="label">Cómo funciona</p>
-        <h2 id="how-title">De la duda al PDF, sin vueltas.</h2>
+        <h2 id="how-title">De la duda al cuadernillo, sin vueltas.</h2>
         <p className="section-sub">
           No hay checkout automático: te atiendo yo. Elegís el material, me escribís y coordinamos
-          el pago y la entrega por WhatsApp.
+          todo por WhatsApp.
         </p>
       </header>
       <ol className="steps">
@@ -577,7 +577,7 @@ const Footer = () => (
     <div className="container footer-inner">
       <div className="footer-brand">
         <Brand />
-        <span className="footer-caption">PDF / 2026</span>
+        <span className="footer-caption">Cuadernillos / 2026</span>
       </div>
       <nav className="footer-links" aria-label="Enlaces del pie">
         {NAV.map((item) => (
