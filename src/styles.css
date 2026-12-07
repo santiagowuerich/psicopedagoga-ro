@@ -4,6 +4,7 @@
   --surface: #ffffff;
   --elevated: #f6f1e9;
   --text: #2a2521;
+  --heading: #123b3a;
   --muted: #6a625b;
   --subtle: #8c837b;
   --border: #e7ded3;
@@ -89,6 +90,7 @@ p {
 h1,
 h2,
 h3 {
+  color: var(--heading);
   font-family: var(--display);
   font-weight: 600;
   font-variant-numeric: tabular-nums;

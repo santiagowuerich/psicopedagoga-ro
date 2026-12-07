@@ -6,6 +6,7 @@ INK = (42, 37, 33)
 MUTED = (106, 98, 91)
 ACCENT = (11, 110, 117)
 BUTTER = (242, 181, 68)
+HEADING = (18, 59, 58)
 WHITE = (255, 255, 255)
 OUT = "/Users/santi/Desktop/psicopedagoga-ro/public/og.jpg"
 PREV = "/Users/santi/Desktop/psicopedagoga-ro/public/previews"
@@ -34,7 +35,7 @@ display = "/System/Library/Fonts/SFNSRounded.ttf"
 body = "/System/Library/Fonts/SFNS.ttf"
 
 d.text((72, 74), "PSICOPEDAGOGÍA  ·  GERONTOLOGÍA", font=font(body, 17, 600), fill=ACCENT)
-d.text((64, 106), "Rocío García", font=font(display, 76, 600), fill=INK)
+d.text((64, 106), "Rocío García", font=font(display, 76, 600), fill=HEADING)
 d.rounded_rectangle([72, 206, 150, 211], radius=3, fill=ACCENT)
 
 sub = "Cuadernillos PDF para acompañar el aprendizaje, la crianza y la memoria."

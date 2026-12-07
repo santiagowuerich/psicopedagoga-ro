@@ -41,7 +41,8 @@ La calma y la claridad de una página de producto de Apple aplicadas a un servic
 | background | `#fbf7f1` | page, warm ivory |
 | surface | `#ffffff` | cards, sheets |
 | elevated | `#f6f1e9` | hover, quiet fields |
-| text | `#2a2521` | headings, body |
+| text | `#2a2521` | body |
+| heading | `#123b3a` | h1, h2, h3 |
 | muted | `#6a625b` | secondary copy |
 | subtle | `#8c837b` | captions |
 | border | `#e7ded3` | hairlines, card edges |
