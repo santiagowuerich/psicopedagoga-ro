@@ -1,6 +1,6 @@
 # Feature: psicopedagoga-ro landing (Apple HIG, warm revision)
 
-> Revision 2026-12-07: light-only warm palette, pastel section tints and product-colored cards. Second revision: editorial type (Newsreader + Manrope + IBM Plex Mono), asymmetric split hero, numbered catalog list, open about, two-column FAQ and full-bleed contact. The current CSS is authoritative where this spec still describes the first HIG layout.
+> Revision 2026-12-07: third direction is a worktable/poster design with Bricolage Grotesque + DM Sans + Space Mono, cobalt/coral/butter/mint blocks, poster cards, stickers and hard shadows. The current CSS is authoritative.
 
 Bind: `.ulpi/design/DESIGN.md`. The design is a **web adaptation of Apple's principles and foundations**, not a copy of iOS/macOS controls. Replace the incumbent cream/serif/terracotta world completely.
 

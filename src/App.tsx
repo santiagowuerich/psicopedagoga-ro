@@ -48,7 +48,7 @@ const WA_GENERAL = whatsappLink(generalMessage);
 const IG_LABEL = "Instagram de Rocío García, @psicopedagoga.ro, se abre en una pestaña nueva";
 
 type IconProps = { className?: string };
-type CardStyle = CSSProperties & { "--card-tint": string; "--card-accent": string };
+type PosterStyle = CSSProperties & { "--poster": string; "--poster-ink": string };
 
 const ArrowIcon = ({ className }: IconProps) => (
   <svg className={className} viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -280,28 +280,37 @@ const Hero = () => (
               alt="Vista previa del cuadernillo Memoria viva"
             />
           </div>
+          <span className="hero-sticker">4 cuadernillos PDF</span>
           <figcaption className="spread-caption">
             Vista previa de dos cuadernillos. PDF para imprimir.
           </figcaption>
         </figure>
       </div>
     </div>
+    <div className="ticker" aria-hidden="true">
+      <div className="ticker-track">
+        <span>CRIANZA</span><i>✳</i><span>APRENDIZAJE</span><i>✳</i><span>MEMORIA</span><i>✳</i><span>NEURODIVERSIDAD</span><i>✳</i><span>AULAS</span><i>✳</i><span>FAMILIAS</span><i>✳</i><span>ADULTOS MAYORES</span><i>✳</i></div>
+    </div>
   </section>
 );
 
 const lowerFirst = (value: string) => value.charAt(0).toLowerCase() + value.slice(1);
 
-const ProductRow = ({ product }: { product: Product }) => {
+const PosterCard = ({ product }: { product: Product }) => {
   const message = `Hola Rocío, me interesa el cuadernillo «${product.title}». ¿Me pasás el valor y cómo lo compro?`;
   return (
     <article
-      className="product-row"
-      style={{ "--card-tint": product.tint, "--card-accent": product.accent } as CardStyle}
+      className="poster"
+      style={{ "--poster": product.accent, "--poster-ink": product.cardInk } as PosterStyle}
     >
-      <span className="product-number" aria-hidden="true">
-        {product.number}
-      </span>
-      <div className="product-preview">
+      <span className="poster-tape" aria-hidden="true" />
+      <div className="poster-head">
+        <span className="poster-number" aria-hidden="true">
+          {product.number}
+        </span>
+        <span className="poster-chip">PDF</span>
+      </div>
+      <div className="poster-preview">
         <img
           src={`/previews/${product.id}.png`}
           width={800}
@@ -311,23 +320,23 @@ const ProductRow = ({ product }: { product: Product }) => {
           alt={`Vista previa del cuadernillo ${product.title}`}
         />
       </div>
-      <div className="product-copy">
-        <p className="audience">Para {lowerFirst(product.audience)}</p>
-        <h3 className="card-title">{product.title}</h3>
-        <p className="card-subtitle">{product.subtitle}</p>
-        <p className="card-description">{product.description}</p>
-      </div>
-      <div className="product-action">
-        <span className="price">Valor a consultar</span>
-        <a
-          className="text-link card-link"
-          href={whatsappLink(message)}
-          {...EXTERNAL}
-          aria-label={`Pedir «${product.title}» por WhatsApp a Rocío García, se abre en una pestaña nueva`}
-        >
-          Pedir
-          <ArrowIcon />
-        </a>
+      <div className="poster-body">
+        <p className="poster-audience">Para {lowerFirst(product.audience)}</p>
+        <h3 className="poster-title">{product.title}</h3>
+        <p className="poster-subtitle">{product.subtitle}</p>
+        <p className="poster-description">{product.description}</p>
+        <div className="poster-footer">
+          <span className="price">Valor a consultar</span>
+          <a
+            className="poster-link"
+            href={whatsappLink(message)}
+            {...EXTERNAL}
+            aria-label={`Pedir «${product.title}» por WhatsApp a Rocío García, se abre en una pestaña nueva`}
+          >
+            Pedir
+            <ArrowIcon />
+          </a>
+        </div>
       </div>
     </article>
   );
@@ -344,9 +353,9 @@ const Catalog = () => (
           concreta y para volver a ellos cuando haga falta.
         </p>
       </header>
-      <div className="catalog-list">
+      <div className="poster-grid">
         {products.map((product) => (
-          <ProductRow key={product.id} product={product} />
+          <PosterCard key={product.id} product={product} />
         ))}
       </div>
     </div>
