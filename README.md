@@ -2,7 +2,7 @@
 
 Landing de una sola página para vender cuadernillos PDF de psicopedagogía y estimulación cognitiva. React + Vite, sin backend: la compra se coordina por WhatsApp.
 
-Diseño basado en **Apple HIG**: superficies claras, un solo acento teal, tipografía system/rounded, modo claro/oscuro y páginas reales de los cuadernillos como imagen principal. La especificación completa está en `.ulpi/design/DESIGN.md` y `.ulpi/design/psicopedagoga-ro.md`.
+Diseño basado en **Apple HIG** con una paleta cálida y colorida: superficies crema, acentos pastel por sección, un solo teal de acción, tipografía system/rounded y páginas reales de los cuadernillos como imagen principal. Por ahora es **solo modo claro**. La especificación completa está en `.ulpi/design/DESIGN.md` y `.ulpi/design/psicopedagoga-ro.md`.
 
 ## Desarrollo
 

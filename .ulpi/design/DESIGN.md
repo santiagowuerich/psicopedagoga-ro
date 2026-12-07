@@ -1,8 +1,8 @@
 ---
 project: psicopedagoga-ro
 register: brand
-aesthetic_direction: Apple HIG clarity / calm human
-color_strategy: restrained
+aesthetic_direction: Apple HIG clarity / warm human
+color_strategy: full-palette
 design_system: bespoke (web, no native components)
 design_variance: 4
 motion_intensity: 2
@@ -10,6 +10,10 @@ visual_density: 3
 ---
 
 # Rocío García — Design Language (Apple HIG)
+
+## Revision 2026-12-07
+
+The first HIG pass read as too sober and too black. This revision keeps the HIG clarity but moves to a warm, light-only palette: ivory base, pastel section tints, product-colored cards and a deep teal footer. Dark mode is deferred. All layout and type rules below still apply.
 
 ## Design Read
 La calma y la claridad de una página de producto de Apple aplicadas a un servicio humano: mucho aire, un solo acento, páginas reales de los cuadernillos como única imagen y cero decoración que no explique algo. La apuesta: la claridad también es una forma de cuidado.
@@ -30,40 +34,30 @@ La calma y la claridad de una página de producto de Apple aplicadas a un servic
 
 ## Color (locked)
 
-### Light
-
-| role | hex | use | contrast |
-| --- | --- | --- | --- |
-| background | `#f5f5f7` | page, section wash | text 16.4:1 |
-| surface | `#ffffff` | cards, nav, sheets | - |
-| elevated | `#fafafc` | hover, preview stage | - |
-| text | `#1d1d1f` | headings, body | 16.4:1 on background |
-| muted | `#6e6e73` | secondary copy | 5.3:1 on background |
-| subtle | `#86868b` | captions, legal | 3.7:1, only >= 18px or non-essential |
-| border | `#d2d2d7` | hairlines, card edges | non-text |
-| accent | `#0b6e75` | links, primary CTA, focus | 6.0:1 on white |
-| accent-hover | `#095a60` | pressed/hover | 7.2:1 on white |
-| on-accent | `#ffffff` | text on accent | 6.0:1 |
-| success | `#248a3d` | WhatsApp confirmation | 4.8:1 on white |
-| warning | `#b25000` | warnings | 4.9:1 on white |
-| danger | `#d70015` | errors | 6.4:1 on white |
-
-### Dark (`prefers-color-scheme: dark`)
+### Light (current)
 
 | role | hex | use |
 | --- | --- | --- |
-| background | `#000000` | page |
-| surface | `#1c1c1e` | cards, nav |
-| elevated | `#2c2c2e` | hover, stage |
-| text | `#f5f5f7` | headings, body |
-| muted | `#a1a1a6` | secondary |
-| subtle | `#8e8e93` | captions |
-| border | `#38383a` | hairlines |
-| accent | `#64d2ff` | links, primary CTA, focus |
-| accent-hover | `#9be3ff` | hover |
-| on-accent | `#001a1c` | text on accent |
+| background | `#fbf7f1` | page, warm ivory |
+| surface | `#ffffff` | cards, sheets |
+| elevated | `#f6f1e9` | hover, quiet fields |
+| text | `#2a2521` | headings, body |
+| muted | `#6a625b` | secondary copy |
+| subtle | `#8c837b` | captions |
+| border | `#e7ded3` | hairlines, card edges |
+| accent | `#0b6e75` | actions, links, focus |
+| accent-hover | `#095a60` | hover |
+| on-accent | `#ffffff` | text on accent |
+| highlight | `#f6d58a` | mark behind one hero word |
+| stage | `#f3e7da` | hero spread stage |
+| catalog | `#edf5ef` | pale sage section |
+| steps | `#fff4dc` | pale butter section |
+| about | `#f2ecfa` | pale lilac section |
+| footer | `#123b3a` | deep teal footer |
 
-The PDF preview images are white paper in both appearances. They are content, not UI. WhatsApp green `#25d366` may appear only inside the WhatsApp glyph, never as a UI surface.
+Product tints (cards and preview stages only): Rutinas `#e2f2ee`, Memoria `#ece7ff`, Límites `#ffe7da`, Aula `#e3f0df`. Product accent colors: `#0b6e75`, `#4f46e5`, `#c2410c`, `#2f7d5c`.
+
+Dark appearance is deferred. The page is light-only until a dark palette is designed and approved.
 
 ## Type (locked)
 

@@ -1,50 +1,31 @@
 :root {
-  --bg: #f5f5f7;
+  color-scheme: light;
+  --bg: #fbf7f1;
   --surface: #ffffff;
-  --elevated: #fafafc;
-  --text: #1d1d1f;
-  --muted: #6e6e73;
-  --subtle: #86868b;
-  --border: #d2d2d7;
+  --elevated: #f6f1e9;
+  --text: #2a2521;
+  --muted: #6a625b;
+  --subtle: #8c837b;
+  --border: #e7ded3;
   --accent: #0b6e75;
   --accent-hover: #095a60;
   --on-accent: #ffffff;
   --success: #248a3d;
   --warning: #b25000;
   --danger: #d70015;
-  --stage: #ececee;
-  --nav-bg: rgba(255, 255, 255, 0.72);
-  --bottom-bg: rgba(255, 255, 255, 0.82);
+  --stage: #f3e7da;
+  --nav-bg: rgba(251, 247, 241, 0.78);
+  --bottom-bg: rgba(251, 247, 241, 0.86);
   --contact-bg: #0b6e75;
   --contact-ink: #ffffff;
   --contact-muted: rgba(255, 255, 255, 0.85);
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
-  --shadow-md: 0 12px 32px -20px rgba(0, 0, 0, 0.18);
+  --shadow-md: 0 12px 32px -20px rgba(58, 42, 30, 0.18);
   --display: ui-rounded, "SF Pro Rounded", "SFNSRounded", "Arial Rounded MT Bold",
     "Segoe UI", sans-serif;
   --body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto,
     "Helvetica Neue", Arial, sans-serif;
   --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #000000;
-    --surface: #1c1c1e;
-    --elevated: #2c2c2e;
-    --text: #f5f5f7;
-    --muted: #a1a1a6;
-    --subtle: #8e8e93;
-    --border: #38383a;
-    --accent: #64d2ff;
-    --accent-hover: #9be3ff;
-    --on-accent: #001a1c;
-    --stage: #2c2c2e;
-    --nav-bg: rgba(0, 0, 0, 0.72);
-    --bottom-bg: rgba(0, 0, 0, 0.82);
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
-    --shadow-md: 0 12px 32px -20px rgba(0, 0, 0, 0.7);
-  }
 }
 
 *,
@@ -399,11 +380,39 @@ main:focus {
   line-height: 1.2;
 }
 
+.hero-chips .chip:nth-child(1) {
+  background: #ffe3d6;
+  border-color: #ffc9b4;
+  color: #8a3b2a;
+}
+
+.hero-chips .chip:nth-child(2) {
+  background: #ddebff;
+  border-color: #c9ddff;
+  color: #244c8a;
+}
+
+.hero-chips .chip:nth-child(3) {
+  background: #e9e2ff;
+  border-color: #d8ccff;
+  color: #4b3a8a;
+}
+
+.hero-chips .chip:nth-child(4) {
+  background: #dfeedd;
+  border-color: #cbe3c7;
+  color: #2f5b3e;
+}
+
+.about-chips .chip {
+  background: rgba(255, 255, 255, 0.7);
+}
+
 /* Hero */
 
 .hero {
   padding-block: clamp(72px, 8vw, 104px) clamp(80px, 9vw, 112px);
-  background: var(--surface);
+  background: var(--bg);
 }
 
 .hero-inner {
@@ -417,6 +426,15 @@ main:focus {
 .eyebrow {
   color: var(--muted);
   font-size: 14px;
+}
+
+.hero-title mark {
+  background: #f6d58a;
+  color: inherit;
+  padding: 0 0.06em;
+  border-radius: 0.12em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 .hero-title {
@@ -520,6 +538,30 @@ main:focus {
   background: var(--bg);
 }
 
+.hero {
+  background: var(--bg);
+}
+
+.catalog {
+  background: #edf5ef;
+}
+
+.how {
+  background: #fff4dc;
+}
+
+.about {
+  background: #f2ecfa;
+}
+
+.faq {
+  background: var(--bg);
+}
+
+.contact {
+  background: var(--bg);
+}
+
 .section-head {
   max-width: 680px;
 }
@@ -563,6 +605,7 @@ main:focus {
   flex-direction: column;
   padding: 24px;
   border: 1px solid var(--border);
+  border-top: 3px solid var(--card-accent, var(--border));
   border-radius: 24px;
   background: var(--surface);
   box-shadow: var(--shadow-sm);
@@ -573,7 +616,7 @@ main:focus {
   position: relative;
   padding: 18px;
   border-radius: 18px;
-  background: var(--elevated);
+  background: var(--card-tint, var(--elevated));
   aspect-ratio: 4 / 5;
 }
 
@@ -593,7 +636,7 @@ main:focus {
 
 .audience {
   margin-top: 20px;
-  color: var(--accent);
+  color: var(--card-accent, var(--accent));
   font-size: 13px;
   font-weight: 600;
 }
@@ -667,6 +710,18 @@ main:focus {
   font-variant-numeric: tabular-nums;
 }
 
+.step:nth-child(1) .step-num {
+  background: #0b6e75;
+}
+
+.step:nth-child(2) .step-num {
+  background: #4f46e5;
+}
+
+.step:nth-child(3) .step-num {
+  background: #c2410c;
+}
+
 .step h3 {
   margin-top: 16px;
   font-size: 20px;
@@ -713,8 +768,8 @@ main:focus {
   width: 200px;
   height: 200px;
   border-radius: 28px;
-  background: var(--accent);
-  color: var(--on-accent);
+  background: #f2b544;
+  color: #2a2521;
 }
 
 .monogram-letter {
@@ -764,6 +819,7 @@ main:focus {
 .faq-list {
   margin-top: 48px;
   border: 1px solid var(--border);
+  border-top: 3px solid var(--card-accent, var(--border));
   border-radius: 24px;
   background: var(--surface);
   box-shadow: var(--shadow-sm);
@@ -887,8 +943,29 @@ main:focus {
 
 .site-footer {
   padding: 48px 0;
-  border-top: 1px solid var(--border);
-  background: var(--bg);
+  border-top: 1px solid rgba(255, 248, 236, 0.16);
+  background: #123b3a;
+}
+
+.site-footer .brand-name {
+  color: #fff8ec;
+}
+
+.site-footer .brand-mark {
+  background: #f2b544;
+  color: #2a2521;
+}
+
+.site-footer .footer-caption,
+.site-footer .footer-links a,
+.site-footer .footer-contact a,
+.site-footer .footer-legal p {
+  color: rgba(255, 248, 236, 0.72);
+}
+
+.site-footer .footer-links a:hover,
+.site-footer .footer-contact a:hover {
+  color: #fff8ec;
 }
 
 .footer-inner {

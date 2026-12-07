@@ -1,4 +1,6 @@
-# Feature: psicopedagoga-ro landing (Apple HIG)
+# Feature: psicopedagoga-ro landing (Apple HIG, warm revision)
+
+> Revision 2026-12-07: light-only warm palette, pastel section tints and product-colored cards. Dark appearance is deferred. Layout and typography stay as specified below.
 
 Bind: `.ulpi/design/DESIGN.md`. The design is a **web adaptation of Apple's principles and foundations**, not a copy of iOS/macOS controls. Replace the incumbent cream/serif/terracotta world completely.
 

@@ -23,6 +23,8 @@ export type Product = {
   audience: string;
   description: string;
   bullets: string[];
+  tint: string;
+  accent: string;
 };
 
 export const products: Product[] = [
@@ -39,6 +41,8 @@ export const products: Product[] = [
       "Contratos conductuales en positivo",
       "Sistema de fichas listo para imprimir",
     ],
+    tint: "#e2f2ee",
+    accent: "#0b6e75",
   },
   {
     id: "memoria",
@@ -53,6 +57,8 @@ export const products: Product[] = [
       "Consignas claras para acompañar",
       "Registro simple de avances",
     ],
+    tint: "#ece7ff",
+    accent: "#4f46e5",
   },
   {
     id: "limites",
@@ -67,6 +73,8 @@ export const products: Product[] = [
       "Plan de límites según la edad",
       "Acuerdos familiares para sostener",
     ],
+    tint: "#ffe7da",
+    accent: "#c2410c",
   },
   {
     id: "aula",
@@ -81,6 +89,8 @@ export const products: Product[] = [
       "Pictogramas y organizadores",
       "Plan de apoyo en una página",
     ],
+    tint: "#e3f0df",
+    accent: "#2f7d5c",
   },
 ];
 

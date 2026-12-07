@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import {
   faqs,
   generalMessage,
@@ -48,6 +48,7 @@ const WA_GENERAL = whatsappLink(generalMessage);
 const IG_LABEL = "Instagram de Rocío García, @psicopedagoga.ro, se abre en una pestaña nueva";
 
 type IconProps = { className?: string };
+type CardStyle = CSSProperties & { "--card-tint": string; "--card-accent": string };
 
 const ArrowIcon = ({ className }: IconProps) => (
   <svg className={className} viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -228,7 +229,7 @@ const Hero = () => (
     <div className="container hero-inner">
       <p className="eyebrow">Psicopedagogía · Gerontología · Resistencia, Chaco</p>
       <h1 className="hero-title" id="hero-title">
-        Herramientas para acompañar el aprendizaje, la crianza y la memoria.
+        Herramientas para <mark>acompañar</mark> el aprendizaje, la crianza y la memoria.
       </h1>
       <p className="hero-lede">
         Cuadernillos PDF para familias, docentes y profesionales. Materiales de psicopedagogía y
@@ -289,7 +290,7 @@ const lowerFirst = (value: string) => value.charAt(0).toLowerCase() + value.slic
 const ProductCard = ({ product }: { product: Product }) => {
   const message = `Hola Rocío, me interesa el cuadernillo «${product.title}». ¿Me pasás el valor y cómo lo compro?`;
   return (
-    <article className="card">
+    <article className="card" style={{ "--card-tint": product.tint, "--card-accent": product.accent } as CardStyle}>
       <div className="preview">
         <img
           src={`/previews/${product.id}.png`}

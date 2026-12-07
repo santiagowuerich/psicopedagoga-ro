@@ -1,10 +1,11 @@
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 W, H = 1200, 630
-BG = (245, 245, 247)
-INK = (29, 29, 31)
-MUTED = (110, 110, 115)
+BG = (251, 247, 241)
+INK = (42, 37, 33)
+MUTED = (106, 98, 91)
 ACCENT = (11, 110, 117)
+BUTTER = (242, 181, 68)
 WHITE = (255, 255, 255)
 OUT = "/Users/santi/Desktop/psicopedagoga-ro/public/og.jpg"
 PREV = "/Users/santi/Desktop/psicopedagoga-ro/public/previews"
@@ -101,8 +102,8 @@ cf = font(body, 13, 700)
 cx, cy = 1040, 520
 cw = d.textlength(chip, font=cf) + 26
 d = ImageDraw.Draw(img)
-d.rounded_rectangle([cx, cy, cx + cw, cy + 30], radius=15, fill=ACCENT)
-d.text((cx + 13, cy + 8), chip, font=cf, fill=WHITE)
+d.rounded_rectangle([cx, cy, cx + cw, cy + 30], radius=15, fill=BUTTER)
+d.text((cx + 13, cy + 8), chip, font=cf, fill=INK)
 
 img.save(OUT, quality=92, optimize=True)
 print("saved", img.size)
