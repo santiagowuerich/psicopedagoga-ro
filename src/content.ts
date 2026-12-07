@@ -21,8 +21,6 @@ export type Product = {
   title: string;
   subtitle: string;
   audience: string;
-  color: string;
-  ink: string;
   description: string;
   bullets: string[];
 };
@@ -34,8 +32,6 @@ export const products: Product[] = [
     title: "Rutinas que sostienen",
     subtitle: "Agendas, anticipación y economía de fichas para el día a día",
     audience: "Familias",
-    color: "#b9502f",
-    ink: "#fff4e4",
     description:
       "Una guía para ordenar la rutina sin peleas: cómo anticipar, acordar y sostener los acuerdos con niños y niñas neurodivergentes.",
     bullets: [
@@ -50,8 +46,6 @@ export const products: Product[] = [
     title: "Memoria viva",
     subtitle: "Estimulación cognitiva para adultos mayores",
     audience: "Adultos mayores",
-    color: "#6f8064",
-    ink: "#f8f2e6",
     description:
       "Ejercicios breves y variados para entrenar atención, memoria, lenguaje y funciones ejecutivas, con una guía para acompañar sin corregir de más.",
     bullets: [
@@ -66,8 +60,6 @@ export const products: Product[] = [
     title: "Límites que cuidan",
     subtitle: "Herramientas para una crianza firme y amorosa",
     audience: "Familias",
-    color: "#e0b45a",
-    ink: "#2b2622",
     description:
       "Qué hacer antes, durante y después de un berrinche; cómo poner límites claros sin castigos y reparar cuando algo sale mal.",
     bullets: [
@@ -82,8 +74,6 @@ export const products: Product[] = [
     title: "Aula con apoyos",
     subtitle: "Adaptaciones simples para estudiantes neurodivergentes",
     audience: "Docentes",
-    color: "#2b2622",
-    ink: "#f6efe3",
     description:
       "Un kit para mirar el aula y ajustar lo necesario: consignas, tiempos, espacios y materiales, sin sumar trabajo infinito.",
     bullets: [
@@ -119,14 +109,4 @@ export const faqs = [
     q: "¿Hacés materiales a medida?",
     a: "Sí. Si necesitás un cuadernillo para un grupo, una escuela o una necesidad puntual, escribime y armamos una propuesta.",
   },
-];
-
-export const topics = [
-  "Crianza",
-  "Aprendizaje",
-  "Neurodiversidad",
-  "Estimulación cognitiva",
-  "Aulas",
-  "Adultos mayores",
-  "Familias",
 ];

@@ -20,7 +20,7 @@ No prices are confirmed yet. Each card says “Valor a consultar” and the CTA 
 - Do not claim clinical outcomes.
 - The facts come from the public Instagram profile: psicopedagoga, gerontóloga, Resistencia-Chaco, phone 3624124022, work in learning, parenting, neurodiversity, cognitive stimulation, family/school workshops.
 - The portrait is a monogram until Rocío provides a photo.
-- The visual world is warm editorial paper: cream, ink, terracotta, sage, butter; Fraunces + Manrope.
+- The visual world follows Apple HIG clarity: cool white and light gray surfaces, a single teal accent, system/rounded type, real workbook page previews, soft depth, and full light/dark appearances. The Apple skill governs the design review; the site is a web adaptation, not a native app.
 
 ## Success
 A visitor understands the offer in one screen, browses the four workbooks, and starts a WhatsApp conversation with Rocío.
