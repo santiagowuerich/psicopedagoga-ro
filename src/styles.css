@@ -1390,6 +1390,12 @@ button {
   padding-block: 18px 22px;
 }
 
+@media (min-width: 761px) {
+  .footer-bottom {
+    padding-right: 170px;
+  }
+}
+
 .footer-bottom p,
 .footer-bottom a {
   font-size: 10px;
