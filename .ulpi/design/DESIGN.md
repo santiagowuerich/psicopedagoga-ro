@@ -79,10 +79,13 @@ Dark appearance is deferred. The page is light-only until a dark palette is desi
 - Radius scale: `8px` small, `18px` preview stage, `24px` cards, `32px` feature stage/contact, `999px` pills/chips.
 - Elevation: `0 1px 2px rgba(0,0,0,.04)`, `0 12px 32px -20px rgba(0,0,0,.18)`. No heavy shadows.
 - Nav: sticky, 52px, `rgba(255,255,255,.72)` + `backdrop-filter: saturate(180%) blur(20px)`, 1px bottom border. Dark: `rgba(0,0,0,.72)`. Blur only on this functional layer.
-- Hero: centered copy, then the workbook spread. This is a product page, not a split hero.
-- Catalog: 2×2 card grid, 24px gap; cards 24px radius.
-- Sections alternate white / `background` to create rhythm, never more than two adjacent same-tone blocks.
-- Dark mode uses the same structure, not an inversion of images.
+- Hero: asymmetric split, copy left and workbook spread right; stacks on tablet/mobile. The spread is the visual anchor, not a centered product page.
+- Catalog: numbered editorial list, four rows with page previews, not a card grid.
+- Steps: three serif-numbered columns with colored top rules.
+- About: open two-column spread with a vertical rule and a monogram tile; no card.
+- FAQ: two columns, ruled Q&A; no card.
+- Contact: full-bleed teal band; no rounded card.
+- Sections alternate ivory, sage, butter and lilac; the footer is deep teal. Light only.
 
 ## Signature details
 

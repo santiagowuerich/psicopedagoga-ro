@@ -31,8 +31,8 @@ def font(path, size, weight=None):
     return f
 
 
-display = "/System/Library/Fonts/SFNSRounded.ttf"
-body = "/System/Library/Fonts/SFNS.ttf"
+display = "/tmp/newsreader.ttf"
+body = "/tmp/manrope.ttf"
 
 d.text((72, 74), "PSICOPEDAGOGÍA  ·  GERONTOLOGÍA", font=font(body, 17, 600), fill=ACCENT)
 d.text((64, 106), "Rocío García", font=font(display, 76, 600), fill=HEADING)

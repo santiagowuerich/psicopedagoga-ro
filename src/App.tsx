@@ -227,71 +227,81 @@ const Header = () => {
 const Hero = () => (
   <section className="hero" id="inicio" aria-labelledby="hero-title">
     <div className="container hero-inner">
-      <p className="eyebrow">Psicopedagogía · Gerontología · Resistencia, Chaco</p>
-      <h1 className="hero-title" id="hero-title">
-        Herramientas para <mark>acompañar</mark> el aprendizaje, la crianza y la memoria.
-      </h1>
-      <p className="hero-lede">
-        Cuadernillos PDF para familias, docentes y profesionales. Materiales de psicopedagogía y
-        estimulación cognitiva.
-      </p>
-      <div className="hero-actions">
-        <a className="btn btn-primary" href="#cuadernillos">
-          Ver los cuadernillos
-        </a>
-        <a
-          className="text-link"
-          href={WA_GENERAL}
-          {...EXTERNAL}
-          aria-label="Escribime por WhatsApp a Rocío García, se abre en una pestaña nueva"
-        >
-          Escribime por WhatsApp
-          <ArrowIcon />
-        </a>
-      </div>
-      <figure className="spread-figure">
-        <div className="spread">
-          <img
-            className="spread-page"
-            src="/previews/rutinas.png"
-            width={800}
-            height={1035}
-            loading="eager"
-            decoding="async"
-            alt="Vista previa del cuadernillo Rutinas que sostienen"
-          />
-          <img
-            className="spread-page"
-            src="/previews/memoria.png"
-            width={800}
-            height={1035}
-            loading="eager"
-            decoding="async"
-            alt="Vista previa del cuadernillo Memoria viva"
-          />
+      <div className="hero-copy">
+        <p className="eyebrow">Psicopedagogía · Gerontología · Resistencia, Chaco</p>
+        <h1 className="hero-title" id="hero-title">
+          Herramientas para <mark>acompañar</mark> el aprendizaje, la crianza y la memoria.
+        </h1>
+        <p className="hero-lede">
+          Cuadernillos PDF para familias, docentes y profesionales. Materiales de psicopedagogía y
+          estimulación cognitiva.
+        </p>
+        <div className="hero-actions">
+          <a className="btn btn-primary" href="#cuadernillos">
+            Ver los cuadernillos
+          </a>
+          <a
+            className="text-link"
+            href={WA_GENERAL}
+            {...EXTERNAL}
+            aria-label="Escribime por WhatsApp a Rocío García, se abre en una pestaña nueva"
+          >
+            Escribime por WhatsApp
+            <ArrowIcon />
+          </a>
         </div>
-        <figcaption className="spread-caption">
-          Vista previa de dos cuadernillos. PDF para imprimir.
-        </figcaption>
-      </figure>
-      <ul className="chips hero-chips" aria-label="Para quién son los cuadernillos">
-        {AUDIENCE_CHIPS.map((chip) => (
-          <li className="chip" key={chip}>
-            {chip}
-          </li>
-        ))}
-      </ul>
+        <ul className="chips hero-chips" aria-label="Para quién son los cuadernillos">
+          {AUDIENCE_CHIPS.map((chip) => (
+            <li className="chip" key={chip}>
+              {chip}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="hero-visual">
+        <figure className="spread-figure">
+          <div className="spread">
+            <img
+              className="spread-page"
+              src="/previews/rutinas.png"
+              width={800}
+              height={1035}
+              loading="eager"
+              decoding="async"
+              alt="Vista previa del cuadernillo Rutinas que sostienen"
+            />
+            <img
+              className="spread-page"
+              src="/previews/memoria.png"
+              width={800}
+              height={1035}
+              loading="eager"
+              decoding="async"
+              alt="Vista previa del cuadernillo Memoria viva"
+            />
+          </div>
+          <figcaption className="spread-caption">
+            Vista previa de dos cuadernillos. PDF para imprimir.
+          </figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 );
 
 const lowerFirst = (value: string) => value.charAt(0).toLowerCase() + value.slice(1);
 
-const ProductCard = ({ product }: { product: Product }) => {
+const ProductRow = ({ product }: { product: Product }) => {
   const message = `Hola Rocío, me interesa el cuadernillo «${product.title}». ¿Me pasás el valor y cómo lo compro?`;
   return (
-    <article className="card" style={{ "--card-tint": product.tint, "--card-accent": product.accent } as CardStyle}>
-      <div className="preview">
+    <article
+      className="product-row"
+      style={{ "--card-tint": product.tint, "--card-accent": product.accent } as CardStyle}
+    >
+      <span className="product-number" aria-hidden="true">
+        {product.number}
+      </span>
+      <div className="product-preview">
         <img
           src={`/previews/${product.id}.png`}
           width={800}
@@ -301,11 +311,13 @@ const ProductCard = ({ product }: { product: Product }) => {
           alt={`Vista previa del cuadernillo ${product.title}`}
         />
       </div>
-      <p className="audience">Para {lowerFirst(product.audience)}</p>
-      <h3 className="card-title">{product.title}</h3>
-      <p className="card-subtitle">{product.subtitle}</p>
-      <p className="card-description">{product.description}</p>
-      <div className="card-footer">
+      <div className="product-copy">
+        <p className="audience">Para {lowerFirst(product.audience)}</p>
+        <h3 className="card-title">{product.title}</h3>
+        <p className="card-subtitle">{product.subtitle}</p>
+        <p className="card-description">{product.description}</p>
+      </div>
+      <div className="product-action">
         <span className="price">Valor a consultar</span>
         <a
           className="text-link card-link"
@@ -332,9 +344,9 @@ const Catalog = () => (
           concreta y para volver a ellos cuando haga falta.
         </p>
       </header>
-      <div className="catalog-grid">
+      <div className="catalog-list">
         {products.map((product) => (
-          <ProductCard key={product.id} product={product} />
+          <ProductRow key={product.id} product={product} />
         ))}
       </div>
     </div>
@@ -398,11 +410,9 @@ const About = () => (
             vida real. Por eso estos cuadernillos están escritos para usar, subrayar y volver a
             abrir.
           </p>
-          <ul className="chips about-chips">
+          <ul className="about-list" aria-label="Formación y áreas de trabajo">
             {ABOUT_CHIPS.map((chip) => (
-              <li className="chip" key={chip}>
-                {chip}
-              </li>
+              <li key={chip}>{chip}</li>
             ))}
           </ul>
           <a
