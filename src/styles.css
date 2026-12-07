@@ -8,6 +8,10 @@
   --soft: #8b9587;
   --sage: #a8bfa5;
   --sage-light: #e5ecdf;
+  --mint: #d6ebe0;
+  --mint-soft: #e8f3ed;
+  --coral: #b4533d;
+  --coral-soft: #f6ddd4;
   --blush: #e8b9a9;
   --blush-light: #f6e5dc;
   --gold: #c9a24a;
@@ -338,7 +342,7 @@ h3 {
 }
 
 .hero-title mark {
-  background: var(--blush-light);
+  background: var(--coral-soft);
   color: var(--ink);
   padding: 0 0.06em;
   border-radius: 2px;
@@ -380,11 +384,11 @@ h3 {
 }
 
 .hero-chips .chip:nth-child(1) {
-  background: var(--sage-light);
+  background: var(--mint);
 }
 
 .hero-chips .chip:nth-child(2) {
-  background: var(--blush-light);
+  background: var(--coral-soft);
 }
 
 .hero-chips .chip:nth-child(3) {
@@ -413,7 +417,7 @@ h3 {
   z-index: 0;
   border: 1px solid var(--line);
   border-radius: 270px 270px 12px 12px;
-  background: var(--sage-light);
+  background: linear-gradient(180deg, #dcefe5 0%, #bfdccd 100%);
 }
 
 .spread {
@@ -473,10 +477,10 @@ h3 {
   left: -18px;
   z-index: 3;
   padding: 5px 16px 6px;
-  border: 1px solid var(--line-strong);
+  border: 1px solid transparent;
   border-radius: 2px;
-  background: var(--white);
-  color: var(--ink);
+  background: var(--coral);
+  color: var(--white);
   font-family: var(--hand);
   font-size: 21px;
   line-height: 1;
@@ -523,11 +527,15 @@ h3 {
 }
 
 .how {
-  background: var(--sage-light);
+  background: linear-gradient(180deg, var(--mint-soft) 0%, var(--mint) 100%);
 }
 
 .about {
-  background: var(--blush-light);
+  background: linear-gradient(180deg, var(--coral-soft) 0%, #f1d3c7 100%);
+}
+
+.about .label {
+  background: var(--ink);
 }
 
 .faq {
@@ -535,7 +543,7 @@ h3 {
 }
 
 .contact {
-  background: var(--ink);
+  background: linear-gradient(160deg, #1e3a2e 0%, #17453a 100%);
 }
 
 .section-head {
@@ -543,22 +551,18 @@ h3 {
 }
 
 .label {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 12px;
-  color: var(--muted);
-  font-size: 10.5px;
+  display: inline-flex;
+  width: fit-content;
+  margin-bottom: 14px;
+  padding: 5px 9px 4px;
+  border-radius: 3px;
+  background: var(--coral);
+  color: var(--white);
+  font-size: 10px;
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
+  line-height: 1.15;
   text-transform: uppercase;
-}
-
-.label::before {
-  content: "";
-  width: 24px;
-  height: 1px;
-  background: var(--gold);
 }
 
 .section-head h2 {
@@ -591,8 +595,7 @@ h3 {
   align-items: start;
   padding: 22px;
   border: 1px solid var(--line);
-  border-top: 3px solid var(--tone, var(--ink));
-  border-radius: 4px;
+  border-radius: 6px;
   background: var(--white);
   box-shadow: var(--shadow-sm);
   transition: translate 200ms var(--ease), box-shadow 200ms var(--ease);
@@ -606,10 +609,25 @@ h3 {
 .specimen-head {
   grid-column: 1 / -1;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 12px;
-  min-height: 62px;
+  min-height: 94px;
+  padding: 14px 16px;
+  border-radius: 4px;
+  background: var(--tone, var(--ink));
+  color: var(--tone-ink, var(--paper));
+}
+
+.specimen-head .specimen-number {
+  color: inherit;
+  opacity: 0.72;
+}
+
+.specimen-head .specimen-botanical {
+  width: 52px;
+  height: 68px;
+  color: var(--tone-ink, var(--paper));
 }
 
 .specimen-number {
@@ -1281,15 +1299,6 @@ h3 {
   transition-delay: var(--reveal-delay, 0ms);
 }
 
-.js [data-reveal] .label::before {
-  width: 0;
-}
-
-.js [data-reveal].is-revealed .label::before {
-  width: 24px;
-  transition: width 600ms var(--ease) 120ms;
-}
-
 .js [data-reveal] .specimen-botanical {
   opacity: 0;
   transform: scale(0.92);
@@ -1355,10 +1364,6 @@ h3 {
   .js [data-reveal] {
     opacity: 1;
     transform: none;
-  }
-
-  .js [data-reveal] .label::before {
-    width: 24px;
   }
 
   .js [data-reveal] .specimen-botanical,

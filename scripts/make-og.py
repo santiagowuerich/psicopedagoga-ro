@@ -5,7 +5,7 @@ CREAM = (250, 244, 232)
 WHITE = (255, 253, 248)
 INK = (30, 58, 46)
 MUTED = (95, 107, 94)
-SAGE = (229, 236, 223)
+SAGE = (214, 235, 224)
 GOLD = (201, 162, 74)
 OUT = "/Users/santi/Desktop/psicopedagoga-ro/public/og.jpg"
 PREV = "/Users/santi/Desktop/psicopedagoga-ro/public/previews"
@@ -55,7 +55,7 @@ for line in lines:
 
 d.text((72, 486), "Familias · Docentes · Adultos mayores · Profesionales", font=font(body, 15), fill=MUTED)
 d.text((72, 524), "psicopedagoga.ro", font=font(body, 15, 600), fill=INK)
-d.text((72, 566), "Para imprimir y usar", font=font(hand, 30), fill=GOLD)
+d.text((72, 566), "Para imprimir y usar", font=font(hand, 30), fill=(180, 83, 61))
 
 # sage arch
 arch = Image.new("RGBA", (W, H), (0, 0, 0, 0))
